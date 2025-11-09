@@ -1,0 +1,203 @@
+@page
+@model SafeVaultApp.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white text-center">
+                    <h3>📝 Create SafeVault Account</h3>
+                    <p class="mb-0">Join the most secure password manager</p>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            <i class="fas fa-exclamation-triangle"></i> @Model.ErrorMessage
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                    {
+                        <div class="alert alert-success" role="alert">
+                            <i class="fas fa-check-circle"></i> @Model.SuccessMessage
+                            <hr>
+                            <a href="/Login" class="btn btn-success">
+                                <i class="fas fa-sign-in-alt"></i> Login Now
+                            </a>
+                        </div>
+                    }
+
+                    <form method="post">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="FirstName" class="form-label">
+                                    <i class="fas fa-user"></i> First Name *
+                                </label>
+                                <input type="text" class="form-control" id="FirstName" name="FirstName" 
+                                       value="@Model.FirstName" required maxlength="100"
+                                       placeholder="Enter your first name">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="LastName" class="form-label">
+                                    <i class="fas fa-user"></i> Last Name *
+                                </label>
+                                <input type="text" class="form-control" id="LastName" name="LastName" 
+                                       value="@Model.LastName" required maxlength="100"
+                                       placeholder="Enter your last name">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Username" class="form-label">
+                                <i class="fas fa-at"></i> Username *
+                            </label>
+                            <input type="text" class="form-control" id="Username" name="Username" 
+                                   value="@Model.Username" required maxlength="50"
+                                   placeholder="Choose a unique username">
+                            <div class="form-text">This will be your unique SafeVault identifier</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Email" class="form-label">
+                                <i class="fas fa-envelope"></i> Email Address *
+                            </label>
+                            <input type="email" class="form-control" id="Email" name="Email" 
+                                   value="@Model.Email" required maxlength="254"
+                                   placeholder="Enter your email address">
+                            <div class="form-text">We'll use this for account recovery</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Password" class="form-label">
+                                <i class="fas fa-lock"></i> Password *
+                            </label>
+                            <input type="password" class="form-control" id="Password" name="Password" 
+                                   required placeholder="Create a strong password">
+                            <div class="form-text">
+                                <strong>Password Requirements:</strong>
+                                <ul class="small mt-2">
+                                    <li>At least 8 characters long</li>
+                                    <li>One uppercase letter (A-Z)</li>
+                                    <li>One lowercase letter (a-z)</li>
+                                    <li>One number (0-9)</li>
+                                    <li>One special character (!@@#$%^&*)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ConfirmPassword" class="form-label">
+                                <i class="fas fa-lock"></i> Confirm Password *
+                            </label>
+                            <input type="password" class="form-control" id="ConfirmPassword" name="ConfirmPassword" 
+                                   required placeholder="Confirm your password">
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-user-plus"></i> Create Secure Account
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr>
+
+                    <div class="text-center">
+                        <p class="mb-2">Already have an account?</p>
+                        <a href="/Login" class="btn btn-outline-primary">
+                            <i class="fas fa-sign-in-alt"></i> Login Instead
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-light">
+                    <h6 class="text-center text-muted mb-3">🔒 Your Security Guarantees</h6>
+                    <div class="row text-center">
+                        <div class="col-md-3 col-6 mb-2">
+                            <small class="text-success">
+                                <i class="fas fa-key"></i><br>
+                                <strong>Argon2id Hashing</strong><br>
+                                Military-grade password protection
+                            </small>
+                        </div>
+                        <div class="col-md-3 col-6 mb-2">
+                            <small class="text-success">
+                                <i class="fas fa-random"></i><br>
+                                <strong>Unique Salt</strong><br>
+                                Each password gets unique salt
+                            </small>
+                        </div>
+                        <div class="col-md-3 col-6 mb-2">
+                            <small class="text-success">
+                                <i class="fas fa-shield-virus"></i><br>
+                                <strong>Attack Prevention</strong><br>
+                                SQL injection & XSS protection
+                            </small>
+                        </div>
+                        <div class="col-md-3 col-6 mb-2">
+                            <small class="text-success">
+                                <i class="fas fa-history"></i><br>
+                                <strong>Audit Logging</strong><br>
+                                All security events tracked
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password Strength Demo -->
+            <div class="card mt-4 border-warning">
+                <div class="card-header bg-warning text-dark">
+                    <h5>💪 Password Strength Examples</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-danger">❌ Weak Passwords:</h6>
+                            <ul class="small text-muted">
+                                <li><code>password</code> - Too common</li>
+                                <li><code>123456</code> - Only numbers</li>
+                                <li><code>qwerty</code> - Keyboard pattern</li>
+                                <li><code>Password</code> - Missing special char</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-success">✅ Strong Passwords:</h6>
+                            <ul class="small text-muted">
+                                <li><code>MyS3cur3P@ssw0rd!</code></li>
+                                <li><code>Tr0ub4dor&3</code></li>
+                                <li><code>C0ffee#Morning2024</code></li>
+                                <li><code>Blue$Sky9876</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://kit.fontawesome.com/your-kit-id.js" crossorigin="anonymous"></script>
+    <script>
+        // Real-time password confirmation validation
+        document.getElementById('ConfirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('Password').value;
+            const confirmPassword = this.value;
+            
+            if (password !== confirmPassword && confirmPassword.length > 0) {
+                this.classList.add('is-invalid');
+                this.classList.remove('is-valid');
+            } else if (password === confirmPassword && confirmPassword.length > 0) {
+                this.classList.add('is-valid');
+                this.classList.remove('is-invalid');
+            } else {
+                this.classList.remove('is-valid', 'is-invalid');
+            }
+        });
+    </script>
+}

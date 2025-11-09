@@ -1,0 +1,118 @@
+@page
+@model SafeVaultApp.Pages.TestSanitizationModel
+@{
+    ViewData["Title"] = "Test Input Sanitization";
+}
+
+<div class="container mt-4">
+    <h2>Test Input Sanitization Middleware</h2>
+    <p class="text-info">This page demonstrates how the input sanitization middleware cleans malicious inputs while preserving legitimate data.</p>
+    
+    @if (Model.TestResults.Any())
+    {
+        <div class="alert alert-success" role="alert">
+            <h5>Sanitization Results:</h5>
+            @foreach (var result in Model.TestResults)
+            {
+                <div class="mb-2">
+                    <strong>@result.FieldName:</strong><br/>
+                    <small class="text-muted">Original:</small> <code>@result.OriginalValue</code><br/>
+                    <small class="text-success">Sanitized:</small> <code>@result.SanitizedValue</code>
+                    @if (result.WasSanitized)
+                    {
+                        <span class="badge bg-warning">Modified</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Clean</span>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+    <form method="post">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label for="sqlTest" class="form-label">SQL Injection Test:</label>
+                    <input type="text" class="form-control" id="sqlTest" name="sqlTest" value="@Model.SqlTest" />
+                    <div class="form-text">Try: <code>admin'; DROP TABLE Users; --</code></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="xssTest" class="form-label">XSS Test:</label>
+                    <input type="text" class="form-control" id="xssTest" name="xssTest" value="@Model.XssTest" />
+                    <div class="form-text">Try: <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="pathTest" class="form-label">Path Traversal Test:</label>
+                    <input type="text" class="form-control" id="pathTest" name="pathTest" value="@Model.PathTest" />
+                    <div class="form-text">Try: <code>../../../etc/passwd</code></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="commandTest" class="form-label">Command Injection Test:</label>
+                    <input type="text" class="form-control" id="commandTest" name="commandTest" value="@Model.CommandTest" />
+                    <div class="form-text">Try: <code>file.txt; rm -rf /</code></div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label for="ldapTest" class="form-label">LDAP Injection Test:</label>
+                    <input type="text" class="form-control" id="ldapTest" name="ldapTest" value="@Model.LdapTest" />
+                    <div class="form-text">Try: <code>(|(uid=admin)(uid=*))</code></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="whitespaceTest" class="form-label">Whitespace Test:</label>
+                    <input type="text" class="form-control" id="whitespaceTest" name="whitespaceTest" value="@Model.WhitespaceTest" />
+                    <div class="form-text">Try: <code>  multiple    spaces   </code></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="normalTest" class="form-label">Normal Input Test:</label>
+                    <input type="text" class="form-control" id="normalTest" name="normalTest" value="@Model.NormalTest" />
+                    <div class="form-text">Try: <code>This is normal text</code></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password (Excluded Field):</label>
+                    <input type="password" class="form-control" id="password" name="password" />
+                    <div class="form-text">This field is excluded from sanitization</div>
+                </div>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Test Sanitization</button>
+    </form>
+
+    <div class="mt-4">
+        <h4>How Sanitization Works:</h4>
+        <div class="row">
+            <div class="col-md-6">
+                <h6>🛡️ Protection Methods:</h6>
+                <ul>
+                    <li><strong>SQL Injection:</strong> Escapes quotes, removes SQL keywords and comments</li>
+                    <li><strong>XSS:</strong> HTML encodes dangerous tags and removes script elements</li>
+                    <li><strong>Path Traversal:</strong> Removes directory traversal patterns</li>
+                    <li><strong>Command Injection:</strong> Removes dangerous command sequences</li>
+                    <li><strong>LDAP Injection:</strong> Escapes LDAP special characters</li>
+                    <li><strong>Buffer Overflow:</strong> Truncates excessively long inputs</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h6>🔧 Data Integrity Features:</h6>
+                <ul>
+                    <li><strong>Excluded Fields:</strong> Password fields are not sanitized</li>
+                    <li><strong>Content Preservation:</strong> Warns when significant content is removed</li>
+                    <li><strong>Whitespace Normalization:</strong> Cleans up formatting while preserving meaning</li>
+                    <li><strong>Configurable Options:</strong> Customizable sanitization behavior</li>
+                    <li><strong>Logging:</strong> Tracks all sanitization actions for audit</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,130 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* --- Theme palette: modern navy + teal accent + soft neutrals --- */
+:root {
+  --app-bg: #f6f8fb; /* page background */
+  --card-bg: #ffffff;
+  --nav-bg: #0f1724; /* deep navy */
+  --nav-text: #fbfeff; /* brighter nav text for stronger contrast */
+  --accent: #14b8a6; /* teal */
+  --accent-dark: #0e9a88;
+  --muted: #6b7280;
+  --footer-bg: #0b1220;
+}
+
+body {
+  background-color: var(--app-bg);
+  color: #102a43;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--nav-bg) !important;
+}
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .nav-link .small {
+  color: var(--nav-text) !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.25);
+}
+.navbar .nav-link {
+  font-weight: 600;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: var(--accent) !important;
+  text-decoration: none;
+}
+
+/* Dropdown menu styling to match theme */
+.dropdown-menu {
+  background-color: var(--card-bg);
+  border: 1px solid rgba(16,42,67,0.08);
+  box-shadow: 0 6px 18px rgba(16,42,67,0.08);
+}
+.dropdown-item {
+  color: #0f1724;
+}
+.dropdown-item:hover {
+  background-color: rgba(20,184,166,0.06);
+  color: var(--accent-dark);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(20,184,166,0.12);
+}
+.btn-primary:hover {
+  background-color: var(--accent-dark) !important;
+  border-color: var(--accent-dark) !important;
+}
+
+/* Cards / main container */
+.container, main {
+  padding-top: 18px;
+}
+.card, .bg-white {
+  background-color: var(--card-bg) !important;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(16,42,67,0.04);
+}
+
+/* Footer */
+.footer {
+  background-color: var(--footer-bg);
+  color: #9fb2c8;
+}
+
+/* Links */
+a {
+  color: var(--accent);
+}
+a:hover {
+  color: var(--accent-dark);
+}
+
+/* Form focus (improve contrast) */
+.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.12rem rgba(20,184,166,0.18) !important;
+}
+
+/* Small tidies */
+.navbar-brand { font-weight: 600; }
+.nav-link { padding: 0.5rem 0.75rem; }
+
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}

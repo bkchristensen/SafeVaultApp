@@ -1,0 +1,191 @@
+@page
+@model SafeVaultApp.Pages.ParameterizedQueryDemoModel
+@{
+    ViewData["Title"] = "Parameterized Query Demo";
+}
+
+<div class="container mt-4">
+    <h2>🛡️ Parameterized Query Demo</h2>
+    <p class="text-info">This demonstrates how parameterized queries prevent SQL injection attacks.</p>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">
+                    <h5>✅ SECURE: Parameterized Query</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-page-handler="SecureQuery">
+                        <div class="mb-3">
+                            <label for="secureSearch" class="form-label">Search Username:</label>
+                            <input type="text" class="form-control" id="secureSearch" name="searchTerm" 
+                                   value="@Model.SearchTerm" placeholder="Try: admin'; DROP TABLE Users; --" />
+                        </div>
+                        <button type="submit" class="btn btn-success">🔒 Execute Secure Query</button>
+                    </form>
+                    
+                    @if (!string.IsNullOrEmpty(Model.SecureQueryResult))
+                    {
+                        <div class="mt-3">
+                            <h6>Generated SQL:</h6>
+                            <code class="bg-success text-white p-2 d-block rounded">
+                                SELECT * FROM Users WHERE Username = @@p0
+                            </code>
+                            <small class="text-muted">Parameter @@p0 = "@Model.SearchTerm"</small>
+                            
+                            <h6 class="mt-3">Result:</h6>
+                            <div class="alert alert-success">
+                                @Model.SecureQueryResult
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5>❌ UNSAFE: String Concatenation (Educational Only)</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-page-handler="UnsafeQuery">
+                        <div class="mb-3">
+                            <label for="unsafeSearch" class="form-label">Search Name:</label>
+                            <input type="text" class="form-control" id="unsafeSearch" name="searchTerm" 
+                                   value="@Model.UnsafeSearchTerm" placeholder="Try: '; DROP TABLE Users; --" />
+                        </div>
+                        <button type="submit" class="btn btn-danger">⚠️ Execute Unsafe Query (Demo Only)</button>
+                    </form>
+                    
+                    @if (!string.IsNullOrEmpty(Model.UnsafeQueryResult))
+                    {
+                        <div class="mt-3">
+                            <h6>Generated SQL:</h6>
+                            <code class="bg-danger text-white p-2 d-block rounded">
+                                SELECT * FROM Users WHERE FirstName LIKE '%@Model.UnsafeSearchTerm%'
+                            </code>
+                            <small class="text-warning">⚠️ Direct string concatenation - VULNERABLE!</small>
+                            
+                            <h6 class="mt-3">Result:</h6>
+                            <div class="alert alert-warning">
+                                @Model.UnsafeQueryResult
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <h4>🔍 How Parameterized Queries Work:</h4>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h6>✅ Secure Approach</h6>
+                    </div>
+                    <div class="card-body">
+                        <h6>LINQ Query (Recommended):</h6>
+                        <pre><code>var user = await context.Users
+    .Where(u => u.Username == username)
+    .FirstOrDefaultAsync();</code></pre>
+                        
+                        <h6>Raw SQL with Parameters:</h6>
+                        <pre><code>var users = context.Users
+    .FromSqlRaw("SELECT * FROM Users WHERE Username = {0}", username)
+    .ToList();</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h6>❌ Vulnerable Approach</h6>
+                    </div>
+                    <div class="card-body">
+                        <h6>String Concatenation (NEVER DO THIS):</h6>
+                        <pre><code>var sql = $"SELECT * FROM Users WHERE Username = '{username}'";
+var users = context.Users.FromSqlRaw(sql).ToList();</code></pre>
+                        
+                        <h6>Why it's dangerous:</h6>
+                        <ul class="small">
+                            <li>Input: <code>admin'; DROP TABLE Users; --</code></li>
+                            <li>Results in: <code>SELECT * FROM Users WHERE Username = 'admin'; DROP TABLE Users; --'</code></li>
+                            <li>💥 Could delete your entire Users table!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <h4>🛡️ Multiple Layers of Protection:</h4>
+        <div class="alert alert-info">
+            <h6>Your SafeVault app has multiple security layers:</h6>
+            <ol>
+                <li><strong>Input Sanitization Middleware:</strong> Cleans malicious input before it reaches your code</li>
+                <li><strong>Input Validation Middleware:</strong> Blocks remaining threats</li>
+                <li><strong>Parameterized Queries:</strong> Prevents SQL injection at the database level</li>
+                <li><strong>Entity Framework:</strong> Automatically parameterizes LINQ queries</li>
+            </ol>
+            <p class="mb-0"><strong>Defense in Depth:</strong> Even if one layer fails, others provide protection!</p>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <h4>📊 Query Types Supported:</h4>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6>LINQ Queries</h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="small">
+                            <li>Where, Select, Join</li>
+                            <li>OrderBy, GroupBy</li>
+                            <li>Include (eager loading)</li>
+                            <li>Automatically parameterized</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6>Raw SQL</h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="small">
+                            <li>Complex queries</li>
+                            <li>Stored procedures</li>
+                            <li>Custom joins</li>
+                            <li>Manual parameterization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6>Compiled Queries</h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="small">
+                            <li>Better performance</li>
+                            <li>Pre-compiled expressions</li>
+                            <li>Still parameterized</li>
+                            <li>Cached execution plans</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

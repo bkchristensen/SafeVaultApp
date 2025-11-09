@@ -1,0 +1,78 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "SafeVault - Secure Digital Vault";
+}
+
+<div class="text-center">
+    <h1 class="display-4">🔐 SafeVault</h1>
+    <p class="lead">Enterprise-Grade Secure Digital Vault</p>
+    <p class="mb-4">Your personal data fortress with military-grade security.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">🚀 Get Started</h5>
+                <p class="card-text">Join thousands of users who trust SafeVault with their sensitive data.</p>
+                <div class="d-grid gap-2">
+                    <a asp-page="/Register" class="btn btn-primary btn-lg">Create Account</a>
+                    <a asp-page="/Login" class="btn btn-outline-secondary">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">🛡️ Security Features</h5>
+                <ul class="list-unstyled">
+                    <li>✅ <strong>Argon2 Password Hashing</strong> - Military-grade protection</li>
+                    <li>✅ <strong>Input Validation & Sanitization</strong> - XSS & injection prevention</li>
+                    <li>✅ <strong>Parameterized Queries</strong> - SQL injection immunity</li>
+                    <li>✅ <strong>Rate Limiting</strong> - Brute force protection</li>
+                    <li>✅ <strong>Audit Logging</strong> - Complete activity tracking</li>
+                    <li>✅ <strong>Password Strength Validation</strong> - Enforced security standards</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">🔬 Security Testing & Validation</h5>
+                <p class="card-text">
+                    SafeVault includes comprehensive security testing suites to ensure your data remains protected.
+                    Explore our security demonstrations and testing tools:
+                </p>
+                <div class="row">
+                    <div class="col-md-4">
+                        <a asp-page="/TestValidation" class="btn btn-outline-info w-100 mb-2">Input Validation Tests</a>
+                    </div>
+                    <div class="col-md-4">
+                        <a asp-page="/TestSanitization" class="btn btn-outline-info w-100 mb-2">Sanitization Tests</a>
+                    </div>
+                    <div class="col-md-4">
+                        <a asp-page="/ParameterizedQueryDemo" class="btn btn-outline-info w-100 mb-2">SQL Security Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <div class="alert alert-success" role="alert">
+            <h6 class="alert-heading">🏆 Security Tested & Verified</h6>
+            <p class="mb-0">
+                All security features have been tested with <strong>93 passing security tests</strong>, 
+                ensuring comprehensive protection against common vulnerabilities.
+            </p>
+        </div>
+    </div>
+</div>

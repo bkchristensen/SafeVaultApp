@@ -1,0 +1,154 @@
+@page
+@model SafeVaultApp.Pages.FormSanitizationDemoModel
+@{
+    ViewData["Title"] = "Form Input Sanitization Demo";
+}
+
+<div class="container mt-4">
+    <h2>🛡️ Form Input Sanitization Demo</h2>
+    <p class="text-info">This demonstrates how our sanitization prevents harmful scripts and queries in web forms.</p>
+    
+    @if (Model.SanitizationResults.Any())
+    {
+        <div class="alert alert-success" role="alert">
+            <h5>✅ Sanitization Results:</h5>
+            @foreach (var result in Model.SanitizationResults)
+            {
+                <div class="mb-3 p-3 border rounded">
+                    <h6><strong>@result.FieldName</strong></h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <small class="text-danger">🚨 Original (Dangerous):</small><br/>
+                            <code class="bg-danger text-white p-1 rounded d-block">@result.Original</code>
+                        </div>
+                        <div class="col-md-6">
+                            <small class="text-success">✅ Sanitized (Safe):</small><br/>
+                            <code class="bg-success text-white p-1 rounded d-block">@result.Sanitized</code>
+                        </div>
+                    </div>
+                    @if (result.ThreatsBlocked.Any())
+                    {
+                        <div class="mt-2">
+                            <small class="text-warning">🛡️ Threats Neutralized:</small>
+                            @foreach (var threat in result.ThreatsBlocked)
+                            {
+                                <span class="badge bg-warning text-dark ms-1">@threat</span>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+    <form method="post" class="row g-3">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>👤 Username Sanitization</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username:</label>
+                        <input type="text" class="form-control" id="username" name="username" value="@Model.Username" />
+                        <div class="form-text">Try dangerous inputs like:</div>
+                        <small class="text-muted">
+                            <code>admin&lt;script&gt;alert('XSS')&lt;/script&gt;</code><br/>
+                            <code>user'; DROP TABLE Users; --</code>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>📧 Email Sanitization</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email:</label>
+                        <input type="email" class="form-control" id="email" name="email" value="@Model.Email" />
+                        <div class="form-text">Try dangerous inputs like:</div>
+                        <small class="text-muted">
+                            <code>test@@email.com&lt;script&gt;alert()&lt;/script&gt;</code><br/>
+                            <code>user@@domain.com'; DROP TABLE --</code>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>💬 General Text Input</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="comment" class="form-label">Comment/Message:</label>
+                        <textarea class="form-control" id="comment" name="comment" rows="3">@Model.Comment</textarea>
+                        <div class="form-text">Try complex attacks like:</div>
+                        <small class="text-muted">
+                            <code>&lt;iframe src="javascript:alert('XSS')"&gt;&lt;/iframe&gt;</code><br/>
+                            <code>'; EXEC xp_cmdshell 'format c:'; --</code><br/>
+                            <code>../../../etc/passwd</code>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary btn-lg">🧪 Test Sanitization</button>
+            <button type="button" class="btn btn-outline-secondary" onclick="loadDemoData()">📝 Load Demo Attack Data</button>
+        </div>
+    </form>
+
+    <div class="mt-5">
+        <h4>🔍 How This Prevents Attacks:</h4>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-danger text-white">
+                        <h6>🚨 Attack Vectors Blocked</h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li>🎭 <strong>XSS (Cross-Site Scripting):</strong> Removes &lt;script&gt; tags, event handlers</li>
+                            <li>💉 <strong>SQL Injection:</strong> Escapes quotes, removes SQL keywords</li>
+                            <li>⚡ <strong>Command Injection:</strong> Removes command separators and dangerous commands</li>
+                            <li>📁 <strong>Path Traversal:</strong> Removes ../ and ..\ patterns</li>
+                            <li>💥 <strong>Buffer Overflow:</strong> Limits input length</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h6>✅ Data Integrity Preserved</h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li>📧 <strong>Email Format:</strong> Maintains valid email structure</li>
+                            <li>👤 <strong>Username Rules:</strong> Allows letters, numbers, common symbols</li>
+                            <li>🔤 <strong>Text Content:</strong> Preserves legitimate text while removing threats</li>
+                            <li>🎯 <strong>Smart Cleaning:</strong> Only removes dangerous patterns</li>
+                            <li>📝 <strong>Audit Trail:</strong> Logs all sanitization actions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function loadDemoData() {
+    document.getElementById('username').value = "admin<script>alert('XSS')</script>";
+    document.getElementById('email').value = "hacker@evil.com'; DROP TABLE Users; --";
+    document.getElementById('comment').value = "<iframe src='javascript:alert(\"XSS\")'></iframe>'; EXEC xp_cmdshell 'format c:'; --";
+}
+</script>

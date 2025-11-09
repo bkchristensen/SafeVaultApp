@@ -1,0 +1,43 @@
+@page
+@model SafeVaultApp.Pages.TestValidationModel
+@{
+    ViewData["Title"] = "Test Input Validation";
+}
+
+<div class="container mt-4">
+    <h2>Test Input Validation Middleware</h2>
+    <p class="text-info">This page demonstrates the input validation middleware. Try entering malicious inputs to see how they are blocked.</p>
+    
+    @if (!string.IsNullOrEmpty(Model.ValidationResult))
+    {
+        <div class="alert alert-@(Model.ValidationResult.Contains("successful") ? "success" : "danger")" role="alert">
+            @Model.ValidationResult
+        </div>
+    }
+
+    <form method="post">
+        <div class="mb-3">
+            <label for="testInput" class="form-label">Test Input:</label>
+            <input type="text" class="form-control" id="testInput" name="testInput" value="@Model.TestInput" />
+            <div class="form-text">Try entering: <code>'; DROP TABLE Users; --</code> or <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="pathInput" class="form-label">Path Input:</label>
+            <input type="text" class="form-control" id="pathInput" name="pathInput" value="@Model.PathInput" />
+            <div class="form-text">Try entering: <code>../../../etc/passwd</code></div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Test Validation</button>
+    </form>
+
+    <div class="mt-4">
+        <h4>What the middleware protects against:</h4>
+        <ul>
+            <li><strong>SQL Injection:</strong> Patterns like <code>'; DROP TABLE Users; --</code></li>
+            <li><strong>XSS Attacks:</strong> Script tags like <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></li>
+            <li><strong>Path Traversal:</strong> Directory traversal patterns like <code>../../../etc/passwd</code></li>
+            <li><strong>Buffer Overflow:</strong> Excessively long inputs (>10,000 characters)</li>
+        </ul>
+    </div>
+</div>

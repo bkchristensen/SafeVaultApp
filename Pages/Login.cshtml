@@ -1,0 +1,138 @@
+@page
+@model SafeVaultApp.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>🔐 SafeVault Login</h3>
+                    <p class="mb-0">Secure Authentication with Argon2</p>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            <i class="fas fa-exclamation-triangle"></i> @Model.ErrorMessage
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                    {
+                        <div class="alert alert-success" role="alert">
+                            <i class="fas fa-check-circle"></i> @Model.SuccessMessage
+                        </div>
+                    }
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label for="Username" class="form-label">
+                                <i class="fas fa-user"></i> Username
+                            </label>
+                            <input type="text" class="form-control" id="Username" name="Username" 
+                                   value="@Model.Username" required maxlength="50"
+                                   placeholder="Enter your username">
+                            <div class="form-text">Your unique SafeVault username</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Password" class="form-label">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <input type="password" class="form-control" id="Password" name="Password" 
+                                   required placeholder="Enter your password">
+                            <div class="form-text">Your secure password</div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt"></i> Login Securely
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr>
+
+                    <div class="text-center">
+                        <p class="mb-2">Don't have an account?</p>
+                        <a href="/Register" class="btn btn-outline-success">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-light">
+                    <h6 class="text-center text-muted mb-3">🛡️ Security Features Active</h6>
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <small class="text-success">
+                                <i class="fas fa-shield-alt"></i><br>
+                                <strong>Argon2 Hashing</strong><br>
+                                Industry-standard password security
+                            </small>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-success">
+                                <i class="fas fa-ban"></i><br>
+                                <strong>Rate Limiting</strong><br>
+                                Brute force protection
+                            </small>
+                        </div>
+                    </div>
+                    <div class="row text-center mt-2">
+                        <div class="col-6">
+                            <small class="text-success">
+                                <i class="fas fa-filter"></i><br>
+                                <strong>Input Sanitization</strong><br>
+                                XSS & injection prevention
+                            </small>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-success">
+                                <i class="fas fa-eye"></i><br>
+                                <strong>Audit Logging</strong><br>
+                                Security event tracking
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Demo Section -->
+            <div class="card mt-4 border-info">
+                <div class="card-header bg-info text-white">
+                    <h5>🧪 Try These Security Tests</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Test our security features with these inputs:</p>
+                    
+                    <h6>SQL Injection Attempts:</h6>
+                    <ul class="small">
+                        <li><code>admin' OR '1'='1' --</code></li>
+                        <li><code>' UNION SELECT * FROM Users --</code></li>
+                        <li><code>admin'; DROP TABLE Users; --</code></li>
+                    </ul>
+
+                    <h6>XSS Attempts:</h6>
+                    <ul class="small">
+                        <li><code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></li>
+                        <li><code>&lt;img src=x onerror=alert(1)&gt;</code></li>
+                        <li><code>javascript:alert('XSS')</code></li>
+                    </ul>
+
+                    <div class="alert alert-success mt-3">
+                        <strong>✅ All attacks will be safely blocked!</strong><br>
+                        The authentication service sanitizes inputs and uses parameterized queries.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://kit.fontawesome.com/your-kit-id.js" crossorigin="anonymous"></script>
+}

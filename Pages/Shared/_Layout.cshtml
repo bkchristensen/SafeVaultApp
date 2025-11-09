@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SafeVaultApp</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SafeVaultApp.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark border-bottom box-shadow mb-3">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-page="/Index">SafeVaultApp</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                @inject Microsoft.AspNetCore.Authorization.IAuthorizationService AuthorizationService
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/Index">Home</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle small" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Tests
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item small" asp-area="" asp-page="/TestValidation">Input Validation</a></li>
+                                <li><a class="dropdown-item small" asp-area="" asp-page="/TestSanitization">Input Sanitization</a></li>
+                                <li><a class="dropdown-item small" asp-area="" asp-page="/FormSanitizationDemo">Form Demo</a></li>
+                                <li><a class="dropdown-item small" asp-area="" asp-page="/ParameterizedQueryDemo">SQL Security</a></li>
+                                <li><a class="dropdown-item small" asp-area="" asp-page="/SecureCredentialDemo">Credential Security</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        @* Show Admin link only when the current user is authorized for the AdminDashboardAccess policy *@
+                        @if ((await AuthorizationService.AuthorizeAsync(User, null, "AdminDashboardAccess")).Succeeded)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/Admin/Index">Admin</a>
+                            </li>
+                        }
+
+                        @if (User?.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle small" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    @User.Identity.Name
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        @* Use a form with antiforgery token to protect logout from CSRF *@
+                                        <form id="logout-form" method="post" action="/logout" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="dropdown-item small">Logout</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/Login">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/Register">Register</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - SafeVaultApp - Secure by Design
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        // Logout link handler: POST to /logout then redirect to home
+        document.addEventListener('DOMContentLoaded', function () {
+            var link = document.getElementById('logout-link');
+            if (!link) return;
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                fetch('/logout', { method: 'POST', credentials: 'same-origin' })
+                    .then(function (resp) {
+                        // simple redirect to home after logout
+                        window.location.href = '/';
+                    })
+                    .catch(function () {
+                        window.location.href = '/';
+                    });
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,20 @@
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Logs and temps
+*.log
+temp/
+node_modules/  # If Node.js project
+
+# IDE files
+.vscode/
+*.swp
+.idea/
+
+# Build outputs (adjust for your lang)
+bin/
+obj/
+*.exe
+*.dll
+dist/

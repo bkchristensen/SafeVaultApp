@@ -1,0 +1,58 @@
+@page
+@model SafeVaultApp.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2>Admin Dashboard</h2>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <p>This area is restricted to administrators with the <strong>admin.dashboard.access</strong> permission.</p>
+        <p>Use the controls below to assign or remove roles for users.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <form method="post">
+            <div class="mb-3">
+                <label for="userSelect" class="form-label">Select User</label>
+                <select id="userSelect" name="SelectedUserId" class="form-select" required>
+                    <option value="">-- Select user --</option>
+                    @foreach (var u in Model.Users)
+                    {
+                        <option value="@u.Id">@u.Username (@u.Email)</option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="roleSelect" class="form-label">Select Role</label>
+                <select id="roleSelect" name="SelectedRoleId" class="form-select" required>
+                    <option value="">-- Select role --</option>
+                    @foreach (var r in Model.Roles)
+                    {
+                        <option value="@r.Id">@r.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" asp-page-handler="Assign" class="btn btn-primary">Assign Role</button>
+                <button type="submit" asp-page-handler="Remove" class="btn btn-danger">Remove Role</button>
+                <button type="submit" asp-page-handler="DeleteUser" class="btn btn-outline-danger" onclick="return confirm('Are you sure you want to remove this user? This will deactivate their account.');">Remove User</button>
+            </div>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+        {
+            <div class="alert alert-success mt-3">@Model.SuccessMessage</div>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger mt-3">@Model.ErrorMessage</div>
+        }
+    </div>
+</div>
